@@ -37,7 +37,7 @@ public class ArrayDemo{
         ArrayDemo Person = new ArrayDemo();
         //set name
         Person.SetName("Daniel");
-        Person.SetAge(6);
+        Person.SetAge(20);
         Person.SetHeight(6.7);
         Person.getinfo();
 
