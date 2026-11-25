@@ -550,9 +550,6 @@ public class TelemetryConsoleApp extends Application {
 
         public int getDurationMs() { return durationMs; }
 
-        public StringProperty idProperty() { return id; }
-        public StringProperty nameProperty() { return name; }
-        public StringProperty priorityProperty() { return priority; }
-        public StringProperty createdAtProperty() { return createdAt; }
+
     }
 }
