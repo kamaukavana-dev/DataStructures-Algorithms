@@ -540,7 +540,8 @@ public class TelemetryConsoleApp extends Application {
             this.createdAt.set(createdAt);
         }
 
-
+        public String getStatus() { return status.get(); }
+        public void setStatus(String val) { status.set(val); }
         public StringProperty statusProperty() { return status; }
 
         public int getProgress() { return progress.get(); }
