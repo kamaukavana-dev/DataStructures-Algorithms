@@ -423,7 +423,93 @@ public class TelemetryConsoleApp extends Application {
         return lbl;
     }
 
-
+    private String buildInlineStylesheet() {
+        String css = """
+                .root {
+                    -fx-background-color: #0b1120;
+                    -fx-font-family: "Inter", "Segoe UI", "Ubuntu", sans-serif;
+                    -fx-text-fill: #e2e8f0;
+                }
+                .top-bar {
+                    -fx-background-color: #111827;
+                    -fx-border-color: #1e293b;
+                    -fx-border-width: 0 0 1 0;
+                }
+                .header-title {
+                    -fx-font-size: 15px;
+                    -fx-font-weight: bold;
+                    -fx-text-fill: #f8fafc;
+                }
+                .section-title {
+                    -fx-font-size: 11px;
+                    -fx-font-weight: bold;
+                    -fx-text-fill: #94a3b8;
+                }
+                .status-pill {
+                    -fx-background-color: #064e3b;
+                    -fx-text-fill: #6ee7b7;
+                    -fx-padding: 3 9 3 9;
+                    -fx-background-radius: 12;
+                    -fx-font-size: 11px;
+                    -fx-font-weight: bold;
+                }
+                .status-pill.paused {
+                    -fx-background-color: #451a03;
+                    -fx-text-fill: #fcd34d;
+                }
+                .card {
+                    -fx-background-color: #111827;
+                    -fx-background-radius: 10;
+                    -fx-border-color: #1e293b;
+                    -fx-border-radius: 10;
+                }
+                .metrics-row .label {
+                    -fx-text-fill: #cbd5e1;
+                    -fx-font-weight: bold;
+                }
+                .button {
+                    -fx-background-color: #1e293b;
+                    -fx-text-fill: #f1f5f9;
+                    -fx-background-radius: 6;
+                    -fx-cursor: hand;
+                    -fx-padding: 7 13 7 13;
+                }
+                .button:hover {
+                    -fx-background-color: #334155;
+                }
+                .accent-btn {
+                    -fx-background-color: #0284c7;
+                    -fx-text-fill: white;
+                    -fx-font-weight: bold;
+                }
+                .accent-btn:hover {
+                    -fx-background-color: #0369a1;
+                }
+                .text-field, .choice-box {
+                    -fx-background-color: #0f172a;
+                    -fx-text-fill: #f8fafc;
+                    -fx-border-color: #334155;
+                    -fx-border-radius: 6;
+                    -fx-background-radius: 6;
+                }
+                .table-view {
+                    -fx-background-color: #0f172a;
+                    -fx-border-color: #1e293b;
+                    -fx-border-radius: 6;
+                }
+                .table-view .column-header-background {
+                    -fx-background-color: #1e293b;
+                }
+                .table-view .column-header .label {
+                    -fx-text-fill: #cbd5e1;
+                    -fx-font-weight: bold;
+                }
+                .table-view .table-cell {
+                    -fx-text-fill: #e2e8f0;
+                }
+                """;
+        return "data:text/css;base64," + Base64.getEncoder().encodeToString(css.getBytes(StandardCharsets.UTF_8));
+    }
 
     @Override
     public void stop() {
