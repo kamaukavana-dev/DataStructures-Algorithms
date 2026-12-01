@@ -362,10 +362,6 @@ public class TelemetryConsoleApp extends Application {
         }
 
         // Sparkline plot on the left/center
-        double plotLeft = 16;
-        double plotRight = w - 140;
-        double plotTop = 16;
-        double plotHeight = h - 44;
 
         if (throughputHistory.size() > 1) {
             Double[] pts = throughputHistory.toArray(new Double[0]);
