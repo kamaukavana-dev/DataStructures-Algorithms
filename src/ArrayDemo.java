@@ -166,25 +166,7 @@ public class TelemetryConsoleApp extends Application {
         scene.getStylesheets().add(buildInlineStylesheet());
 
         // Event wiring
-        Runnable addTaskAction = () -> {
-            String raw = taskNameInput.getText().trim();
-            String name = raw.isEmpty() ? "worker-task-" + jobCounter.incrementAndGet() : raw;
-            int costMs = switch (priorityBox.getValue()) {
-                case "HIGH" -> 1200 + random.nextInt(800);
-                case "LOW" -> 3200 + random.nextInt(2000);
-                default -> 2000 + random.nextInt(1400);
-            };
-            jobs.add(0, new JobRecord(
-                    "JOB-" + jobCounter.incrementAndGet(),
-                    name,
-                    priorityBox.getValue(),
-                    "QUEUED",
-                    0,
-                    costMs,
-                    LocalTime.now().format(TIME_FMT)
-            ));
-            taskNameInput.clear();
-        };
+
 
         enqueueBtn.setOnAction(e -> addTaskAction.run());
         taskNameInput.setOnAction(e -> addTaskAction.run());
